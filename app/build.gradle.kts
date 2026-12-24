@@ -249,7 +249,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.geode.launcher.22081"
+        applicationId = "com.geode.launcher.gd22081"
         minSdk = 24
         targetSdk = 37
         versionCode = 32
