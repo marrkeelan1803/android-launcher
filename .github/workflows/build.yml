@@ -35,7 +35,7 @@ jobs:
         cache: gradle
 
     - name: Generate keystore file
-      run: echo ${{secrets.KEYSTORE_FILE}} | base64 -d > ~/release.keystore
+      run: keytool -genkeypair -keystore "$HOME/release.keystore" -storepass android -keypass android -alias geode -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Geode Custom"
 
     - name: Fix gradle permissions
       run: chmod +x ./gradlew
@@ -43,11 +43,9 @@ jobs:
     - name: Build project (standard)
       if: ${{ matrix.config.flavor == 'standard' }}
       run: |
-        ./gradlew app:assembleStandard${{ matrix.config.name }} \
-          -Pandroid.injected.signing.store.file="$HOME/release.keystore" \
-          -Pandroid.injected.signing.store.password="${{secrets.KEYSTORE_PASSWORD}}" \
-          -Pandroid.injected.signing.key.alias="${{secrets.KEY_ALIAS}}" \
-          -Pandroid.injected.signing.key.password="${{secrets.KEY_PASSWORD}}"
+        -Pandroid.injected.signing.store.password="android" \
+        -Pandroid.injected.signing.key.alias="geode" \
+        -Pandroid.injected.signing.key.password="android"
 
     - name: Build project (Google Play)
       if: ${{ matrix.config.flavor == 'googlePlay' }}
