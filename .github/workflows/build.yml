@@ -52,7 +52,7 @@ jobs:
     - name: Build project (Google Play)
       if: ${{ matrix.config.flavor == 'googlePlay' }}
       run: |
-        ./gradlew app:bundleGooglePlayRelease -PdisableAbiSplits \
+      ./gradlew app:bundleGooglePlayRelease -PdisableAbiSplits \
           -Pandroid.injected.signing.store.file="$HOME/release.keystore" \
           -Pandroid.injected.signing.store.password="${{secrets.KEYSTORE_PASSWORD}}" \
           -Pandroid.injected.signing.key.alipas="${{secrets.KEY_ALIAS}}" \
