@@ -117,11 +117,7 @@ class ReleaseManager private constructor(
         val sharedPreferences = PreferenceUtils.get(applicationContext)
         val releaseChannel = sharedPreferences.getInt(PreferenceUtils.Key.RELEASE_CHANNEL_TAG)
 
-        return when (releaseChannel) {
-            2 -> "nightly"
-            1 -> TAG_BETA
-            else -> TAG_LATEST
-        }
+        return "v5.11.2"
     }
 
     private fun getBestReleaseForGameVersion(gameVersion: Long): String? = when {
@@ -141,7 +137,6 @@ class ReleaseManager private constructor(
         val preferences = PreferenceUtils.get(applicationContext)
 
         val targetTag = preferences.getInt(PreferenceUtils.Key.RELEASE_CHANNEL_TAG)
-
         return when (targetTag) {
             2 -> releaseRepository.getReleaseByTag("nightly")
             1 -> releaseRepository.getLatestIndexRelease(gameVersion, true)
