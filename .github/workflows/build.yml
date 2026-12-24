@@ -42,12 +42,7 @@ jobs:
 
     - name: Build project (standard)
       if: ${{ matrix.config.flavor == 'standard' }}
-      run: |
-      ./gradlew app:assembleStandard${{ matrix.config.name }} \
-            -Pandroid.injected.signing.store.file="$HOME/release.keystore" \
-            -Pandroid.injected.signing.store.password="android" \
-            -Pandroid.injected.signing.key.alias="geode" \
-            -Pandroid.injected.signing.key.password="android"
+      run: ./gradlew app:assembleStandard${{ matrix.config.name }} -Pandroid.injected.signing.store.file="$HOME/release.keystore" -Pandroid.injected.signing.store.password="android" -Pandroid.injected.signing.key.alias="geode" -Pandroid.injected.signing.key.password="android"
 
     - name: Build project (Google Play)
       if: ${{ matrix.config.flavor == 'googlePlay' }}
